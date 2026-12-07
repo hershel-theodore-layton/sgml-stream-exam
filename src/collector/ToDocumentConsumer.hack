@@ -42,9 +42,9 @@ final class ToHTMLDocumentConsumer implements SGMLStreamInterfaces\Consumer {
   private keyset<string> $voidElements;
 
   public function __construct(
-    keyset<string> $voidElements = self::STANDARD_VOID_ELEMENTS,
+    keyset<string> $void_elements = self::STANDARD_VOID_ELEMENTS,
   )[write_props] {
-    $this->voidElements = Keyset\map($voidElements, Str\lowercase<>);
+    $this->voidElements = Keyset\map($void_elements, Str\lowercase<>);
     $this->document = new Document();
   }
 

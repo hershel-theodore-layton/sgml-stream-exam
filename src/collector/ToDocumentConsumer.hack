@@ -39,11 +39,12 @@ final class ToHTMLDocumentConsumer implements SGMLStreamInterfaces\Consumer {
   private bool $isFirstNode = true;
 
   private Document $document;
+  private keyset<string> $voidElements;
 
   public function __construct(
-    private keyset<string> $void_elements = static::STANDARD_VOID_ELEMENTS,
+    keyset<string> $voidElements = self::STANDARD_VOID_ELEMENTS,
   )[write_props] {
-    $this->void_elements = Keyset\map($void_elements, Str\lowercase<>);
+    $this->voidElements = Keyset\map($voidElements, Str\lowercase<>);
     $this->document = new Document();
   }
 
@@ -198,7 +199,7 @@ final class ToHTMLDocumentConsumer implements SGMLStreamInterfaces\Consumer {
       'text' => $bytes,
     ));
 
-    if (C\contains_key($this->void_elements, Str\lowercase($tag_name))) {
+    if (C\contains_key($this->voidElements, Str\lowercase($tag_name))) {
       $this->document->closeNode();
     }
   }

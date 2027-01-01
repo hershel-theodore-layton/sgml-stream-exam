@@ -4,14 +4,14 @@
   "license": "MIT",
   "require": {
     "hhvm": ">=5",
-    "hershel-theodore-layton/sgml-stream-interfaces": "^2"
+    "hershel-theodore-layton/sgml-stream-interfaces": "^2.1.0"
   },
   "require-dev": {
-    "hershel-theodore-layton/test-chain": "<1",
-    "hershel-theodore-layton/expect": "<1",
+    "hershel-theodore-layton/test-chain": ">=0.7.0 <1",
+    "hershel-theodore-layton/expect": ">=0.4.0 <1",
     "hershel-theodore-layton/portable-hack-ast-linters-server": ">=0.6.1 <1",
-    "hershel-theodore-layton/sgml-stream": "^2",
-    "hershel-theodore-layton/expr-dump": "^1",
-    "hershel-theodore-layton/pragma": "<1"
+    "hershel-theodore-layton/sgml-stream": "^2.3.0",
+    "hershel-theodore-layton/expr-dump": "^1.3.0",
+    "hershel-theodore-layton/pragma": ">=0.3.0 <1"
   }
 }

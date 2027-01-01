@@ -295,13 +295,16 @@ final class Node {
           break;
       }
 
-      // Decode ampersands last so escaped references are not decoded twice.
-      // Str\replace_every_nonrecursive is not pure on supported HHVM 4 releases.
-      return Str\replace($source, '&lt;', '<')
-        |> Str\replace($$, '&gt;', '>')
-        |> Str\replace($$, '&quot;', '"')
-        |> Str\replace($$, '&#039;', "'")
-        |> Str\replace($$, '&amp;', '&');
+      return Str\replace_every_nonrecursive(
+        $source,
+        dict[
+          '&lt;' => '<',
+          '&gt;' => '>',
+          '&quot;' => '"',
+          '&#039;' => "'",
+          '&amp;' => '&',
+        ],
+      );
     }
     if ($this->tagName === self::COMMENT) {
       return Str\strip_prefix($this->getOuterHTML($doc), '<!--')

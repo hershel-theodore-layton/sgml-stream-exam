@@ -3,7 +3,7 @@
   "description": "Examine SGML Stream trees in your integration and acceptance tests",
   "license": "MIT",
   "require": {
-    "hhvm": ">=4.153",
+    "hhvm": ">=5",
     "hershel-theodore-layton/sgml-stream-interfaces": "^2"
   },
   "require-dev": {
